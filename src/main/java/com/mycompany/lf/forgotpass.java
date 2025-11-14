@@ -1,4 +1,7 @@
+package com.mycompany.lf;
 
+
+import com.mycompany.lf.Login;
 import java.util.Random;
 import javax.swing.JOptionPane;
 
@@ -31,6 +34,7 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jCheckBoxMenuItem1 = new javax.swing.JCheckBoxMenuItem();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -43,11 +47,14 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
         jButtonSend = new javax.swing.JButton();
         jButtonBack = new javax.swing.JButton();
 
+        jCheckBoxMenuItem1.setSelected(true);
+        jCheckBoxMenuItem1.setText("jCheckBoxMenuItem1");
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(623, 734));
         setResizable(false);
 
-        jPanel1.setBackground(new java.awt.Color(0, 153, 153));
+        jPanel1.setBackground(new java.awt.Color(51, 153, 255));
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         jLabel1.setText("Forgot password?");
@@ -85,8 +92,9 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
             }
         });
 
+        jButtonRefresh.setBackground(new java.awt.Color(204, 204, 204));
         jButtonRefresh.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jButtonRefresh.setText("Refresh");
+        jButtonRefresh.setText("REFRESH");
         jButtonRefresh.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonRefreshActionPerformed(evt);
@@ -133,20 +141,20 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
                         .addGap(259, 259, 259)
                         .addComponent(jLabelCaptcha))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(257, 257, 257)
-                        .addComponent(jButtonRefresh))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(196, 196, 196)
                         .addComponent(jLabel1))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(134, 134, 134)
                         .addComponent(jLabel2))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(266, 266, 266)
-                        .addComponent(jButtonSend, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(15, 15, 15)
-                        .addComponent(jButtonBack)))
+                        .addComponent(jButtonBack))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(239, 239, 239)
+                        .addComponent(jButtonRefresh, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(263, 263, 263)
+                        .addComponent(jButtonSend, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -168,11 +176,11 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
                 .addComponent(jLabelCaptcha)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jTextFieldCaptcha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(26, 26, 26)
+                .addGap(37, 37, 37)
                 .addComponent(jButtonRefresh)
                 .addGap(18, 18, 18)
                 .addComponent(jButtonSend)
-                .addGap(136, 136, 136))
+                .addGap(125, 125, 125))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -200,12 +208,17 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
     }//GEN-LAST:event_jButtonRefreshActionPerformed
 
     private void jButtonSendActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSendActionPerformed
-    String Input = jTextFieldCaptcha.getText();      
-    if(Input.equals(String.valueOf(captchaValue))){      
+                                          
+    String input = jTextFieldCaptcha.getText();
+    if (input.equals(captchaValue)) {
+        JOptionPane.showMessageDialog(this, "CAPTCHA Verified!");
+
+   } else {
+        JOptionPane.showMessageDialog(this, "Incorrect CAPTCHA! Try again.");
+        generateCaptcha();
+    }
     }//GEN-LAST:event_jButtonSendActionPerformed
-else{
-        JOptionPane.showMessageDialog(this, "Incorrect CAPTCHA!");
-}}
+
     private void jTextFieldCaptchaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTextFieldCaptchaMouseClicked
     
     }//GEN-LAST:event_jTextFieldCaptchaMouseClicked
@@ -216,6 +229,7 @@ else{
 
     private void jButtonBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonBackActionPerformed
        java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));
+       this.dispose();
     }//GEN-LAST:event_jButtonBackActionPerformed
     
     
@@ -245,6 +259,7 @@ else{
     private javax.swing.JButton jButtonBack;
     private javax.swing.JButton jButtonRefresh;
     private javax.swing.JButton jButtonSend;
+    private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -254,4 +269,8 @@ else{
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextFieldCaptcha;
     // End of variables declaration//GEN-END:variables
+
+    private void generateCaptcha() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }

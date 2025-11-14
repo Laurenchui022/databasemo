@@ -1,3 +1,8 @@
+package com.mycompany.lf;
+
+
+import com.mycompany.lf.Login;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -69,31 +74,24 @@ public class form extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Basic Information");
 
         jLabel2.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("PhilHealth Identification Number");
 
         jLabel3.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Last Name");
 
         jLabel4.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("First Name");
 
         jLabel5.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setText("Date of Birth");
 
         jLabel6.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("Sex");
 
         jLabel7.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setText("Email Address");
 
         jTextField6.addActionListener(new java.awt.event.ActionListener() {
@@ -103,11 +101,9 @@ public class form extends javax.swing.JFrame {
         });
 
         jLabel8.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Mobile Number");
 
         jLabel9.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setText("Login Information");
 
         jLabel10.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -139,11 +135,9 @@ public class form extends javax.swing.JFrame {
         jLabel18.setText("• Must contain at least one special chars (` ~ ! @ # $ % ^ & * ( ) - _ = + [ ] { } | ; : ' \" < > , . / ?)");
 
         jLabel19.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel19.setForeground(new java.awt.Color(0, 0, 0));
         jLabel19.setText("Preferred Password");
 
         jLabel20.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel20.setForeground(new java.awt.Color(0, 0, 0));
         jLabel20.setText("Confirm Password");
 
         jPasswordField1.setText("jPasswordField1");
@@ -151,15 +145,12 @@ public class form extends javax.swing.JFrame {
         jPasswordField2.setText("jPasswordField2");
 
         jMonth.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jMonth.setForeground(new java.awt.Color(0, 0, 0));
         jMonth.setText("MONTH");
 
         jYear.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jYear.setForeground(new java.awt.Color(0, 0, 0));
         jYear.setText("YEAR");
 
         jDay.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jDay.setForeground(new java.awt.Color(0, 0, 0));
         jDay.setText("DAY");
 
         jcreate.setText("Create");
@@ -356,11 +347,60 @@ public class form extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextField6ActionPerformed
 
     private void jcreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcreateActionPerformed
-        // TODO add your handling code here:
+                                        
+    String philhealth = jTextField1.getText();
+    String lname = jTextField2.getText();
+    String fname = jTextField3.getText();
+    String sex = jTextField5.getText();
+    String email = jTextField6.getText();
+    String mobile = jTextField7.getText();
+
+    String pass1 = new String(jPasswordField1.getPassword());
+    String pass2 = new String(jPasswordField2.getPassword());
+
+    // Basic validation
+    if(philhealth.isEmpty() || lname.isEmpty() || fname.isEmpty() || 
+       sex.isEmpty() || email.isEmpty() || mobile.isEmpty()) {
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Please fill all required fields!",
+                "Missing Information",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+   
+    if(!pass1.equals(pass2)) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Password does not match!",
+                "Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+   
+    if(pass1.length() < 8) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Password must be at least 8 characters.",
+                "Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+   
+    javax.swing.JOptionPane.showMessageDialog(this,
+            "Account Created Successfully!",
+            "Success",
+            javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+  
+    java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));
+    this.dispose();  
     }//GEN-LAST:event_jcreateActionPerformed
 
     private void jButtonBACKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonBACKActionPerformed
-           new Login().setVisible(true);
+          java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));
+          this.dispose();
     }//GEN-LAST:event_jButtonBACKActionPerformed
 
     /**

@@ -1,4 +1,7 @@
+package com.mycompany.lf;
 
+
+import com.mycompany.lf.Login;
 import java.util.Random;
 
 /*
@@ -52,23 +55,18 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
         jPanel1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("This online facility allows easy registration for the National Health Insurance Program (NHIP) and issuance of your PhilHealth Identification Number (PIN).");
 
         jLabel2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Upload your PMRF(Philhealth member registration form) and valid supporting documents (e.g., birth certificate or ID) for validation.");
 
         jLabel3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Applications with complete requirements are processed within 3–5 working days, and the PIN will be sent to your email.");
 
         jLabel4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Only one valid email and one registration per user are allowed.");
 
         jLabel5.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setText("Enter Valid Email address");
 
         jTextField1.setText("jTextField1");
@@ -80,11 +78,9 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
 
         jLabel6.setBackground(new java.awt.Color(102, 102, 102));
         jLabel6.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("Captcha");
 
         jLabelCaptcha.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jLabelCaptcha.setForeground(new java.awt.Color(0, 0, 0));
         jLabelCaptcha.setText("jLabel7");
 
         jTextField2.setText("Enter Captcha");
@@ -97,6 +93,11 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
         });
 
         jButtonProceed.setText("Proceed");
+        jButtonProceed.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonProceedActionPerformed(evt);
+            }
+        });
 
         jButtonExit.setText("Exit");
         jButtonExit.addActionListener(new java.awt.event.ActionListener() {
@@ -106,11 +107,9 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
         });
 
         jLabel7.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setText("MABUHAY!");
 
         jLabel8.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Philhealth online NHIP Registration - Individual");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -129,25 +128,26 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
                             .addComponent(jLabel7)
                             .addComponent(jLabel8)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(455, 455, 455)
-                        .addComponent(jLabel6))
+                        .addGap(353, 353, 353)
+                        .addComponent(jLabel5))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(404, 404, 404)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jTextField1)
-                            .addComponent(jTextField2)))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel6)
+                            .addComponent(jLabelCaptcha, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(419, 419, 419)
-                        .addComponent(jButtonRefresh))
+                        .addGap(385, 385, 385)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(373, 373, 373)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabelCaptcha, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jButtonProceed)
-                                .addGap(44, 44, 44)
-                                .addComponent(jButtonExit)))))
+                        .addComponent(jButtonRefresh))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(322, 322, 322)
+                        .addComponent(jButtonProceed)
+                        .addGap(95, 95, 95)
+                        .addComponent(jButtonExit)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -165,22 +165,22 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel4)
-                .addGap(105, 105, 105)
+                .addGap(84, 84, 84)
                 .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel6)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabelCaptcha)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButtonRefresh)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(33, 33, 33)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButtonProceed)
-                    .addComponent(jButtonExit))
+                    .addComponent(jButtonExit)
+                    .addComponent(jButtonProceed))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -210,7 +210,40 @@ jLabelCaptcha.setText(String.valueOf(captchaValue));
 
     private void jButtonExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonExitActionPerformed
 java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));
+   this.dispose();
     }//GEN-LAST:event_jButtonExitActionPerformed
+
+    private void jButtonProceedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonProceedActionPerformed
+                                               
+    String email = jTextField1.getText().trim();
+    String captchaInput = jTextField2.getText().trim();
+    String captchaDisplayed = jLabelCaptcha.getText().trim();
+
+   
+    if (email.isEmpty() || !email.contains("@") || !email.contains(".")) {
+        javax.swing.JOptionPane.showMessageDialog(this, 
+                "Please enter a valid email address.",
+                "Invalid Email",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    
+    if (!captchaInput.equals(captchaDisplayed)) {
+        javax.swing.JOptionPane.showMessageDialog(this, 
+                "Captcha does not match. Please try again.",
+                "Captcha Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    
+    javax.swing.JOptionPane.showMessageDialog(this,
+            "Verification Successful!\nProceeding to Registration...",
+            "Success",
+            javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+    }//GEN-LAST:event_jButtonProceedActionPerformed
 
     /**
      * @param args the command line arguments
